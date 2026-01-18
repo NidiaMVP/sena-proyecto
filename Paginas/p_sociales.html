@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liquidación de Nómina</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(135deg, #dceeff, #ffffff); /* Azul claro con blanco */
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 30px 40px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 650px;
+            margin: 40px 20px;
+            border: 2px solid #004080; /* Azul elegante */
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #004080;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #000000;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #cccccc;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 14px;
+            background: #007bff; /* Azul */
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, background 0.3s;
+        }
+
+        button:hover {
+            background: #ff4d4d; /* Rojo al pasar el mouse */
+            transform: scale(1.05);
+        }
+
+        #resultado {
+            margin-top: 20px;
+            font-size: 1rem;
+            color: #000000;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #ddd;
+        }
+
+        #resultado h3 {
+            color: #004080;
+            margin-top: 0;
+        }
+
+        /* Para resaltar el valor final */
+        #resultado b {
+            color: #ff0000;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Liquidación de Prestaciones Sociales</h2>
+
+    <label>Nombre del Empleado</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan Perez" required>
+
+    <label>Cédula</label>
+    <input type="text" id="cedula" placeholder="Ej: 1234567890" required>
+
+    <label>Salario mensual (COP)</label>
+    <input type="number" id="salario" placeholder="Ej: 1423000" required>
+
+    <label>Fecha de Ingreso</label>
+    <input type="date" id="fechaIngreso" required>
+
+    <label>Fecha de Retiro</label>
+    <input type="date" id="fechaRetiro" required>
+
+    <button onclick="calcularLiquidacion()">Calcular Prestaciones</button>
+
+    <div id="resultado"></div>
+
+    <button id="btnImprimir" style="display:none;" onclick="imprimirPDF()">Imprimir Prestaciones Sociales</button>
+
+    <button class="red" onclick="window.location.href='Acciones_jefe.html'">Volver al Índice</button>
+  </div>
+
+  <script>
+    let idGuardado = null;
+
+    function calcularDias(fechaInicio, fechaFin) {
+      const f1 = new Date(fechaInicio);
+      const f2 = new Date(fechaFin);
+      return Math.floor((f2 - f1) / (1000 * 60 * 60 * 24));
+    }
+
+    function calcularLiquidacion() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const cedula = document.getElementById('cedula').value.trim();
+      const salario = parseFloat(document.getElementById('salario').value) || 0;
+      const ingreso = document.getElementById('fechaIngreso').value;
+      const retiro = document.getElementById('fechaRetiro').value;
+
+      if (!nombre || !cedula || salario <= 0 || !ingreso || !retiro) {
+        alert("Por favor completa todos los campos correctamente.");
+        return;
+      }
+
+      const dias = calcularDias(ingreso, retiro);
+      if (dias <= 0) {
+        alert("La fecha de retiro no puede ser anterior a la de ingreso.");
+        return;
+      }
+
+      // Cálculos
+      const cesantias = (salario * dias) / 360;
+      const interesCesantias = cesantias * 0.12; // 12% anual aprox
+      const prima = (salario * dias) / 360;
+      const vacaciones = (salario * dias) / 720;
+      const total = cesantias + interesCesantias + prima + vacaciones;
+
+      // Mostrar resultado
+      document.getElementById('resultado').innerHTML = `
+        <h3>Detalle de Prestaciones</h3>
+        <table>
+          <tr><th>Concepto</th><th>Valor</th></tr>
+          <tr><td>Cesantías</td><td>$${cesantias.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>Intereses de Cesantías (12%)</td><td>$${interesCesantias.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>Prima de Servicios</td><td>$${prima.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>Vacaciones</td><td>$${vacaciones.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td><b>Total a Pagar</b></td><td><b>$${total.toLocaleString('es-CO', {minimumFractionDigits:2})}</b></td></tr>
+        </table>
+      `;
+
+      guardarPrestaciones(nombre, cedula, salario, ingreso, retiro, dias, cesantias, interesCesantias, prima, vacaciones, total);
+    }
+
+    function guardarPrestaciones(nombre, cedula, salario, ingreso, retiro, dias, cesantias, interesCesantias, prima, vacaciones, total) {
+      const datos = new FormData();
+      datos.append('nombre_empleado', nombre);
+      datos.append('cedula', cedula);
+      datos.append('salario_mensual', salario);
+      datos.append('fecha_ingreso', ingreso);
+      datos.append('fecha_retiro', retiro);
+      datos.append('dias_trabajados', dias);
+      datos.append('cesantias', cesantias);
+      datos.append('interes_cesantias', interesCesantias);
+      datos.append('prima_servicios', prima);
+      datos.append('vacaciones', vacaciones);
+      datos.append('total_pagar', total);
+
+      fetch("../Php/guardar_prestaciones.php", {
+        method: "POST",
+        body: datos
+      })
+      .then(res => res.text())
+      .then(resp => {
+        console.log("Respuesta:", resp);
+        if (resp.startsWith("OK_")) {
+          idGuardado = resp.replace("OK_", "");
+          document.getElementById('btnImprimir').style.display = 'block';
+        } else {
+          alert("Error al guardar: " + resp);
+        }
+      })
+      .catch(err => console.error("Error:", err));
+    }
+
+    function imprimirPDF() {
+      if (idGuardado) {
+        window.open(`../Php/imprimir_prestaciones.php?id_prestacion=${idGuardado}`, "_blank");
+      } else {
+        alert("No se ha guardado la liquidación.");
+      }
+    }
+  </script>
+</body>
+</html>

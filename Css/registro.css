@@ -1,0 +1,92 @@
+/* ====== Títulos ====== */
+h1 {
+  font-size: 36px;
+  font-family: 'American Typewriter', sans-serif;
+  color: rgb(255, 0, 0);
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+p {
+  font-size: 18px;
+  font-family: 'American Typewriter', sans-serif;
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+/* ====== Tablas ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 5%;
+}
+
+td {
+  padding: 10px;
+  vertical-align: top;
+}
+
+/* ====== Formularios ====== */
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+}
+small{
+  font-size: x-small;
+}
+input,
+select {
+  width: 90%;
+  padding: 6px 10px;
+  border: 1px solid #004654;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+input[type="submit"],
+input[type="reset"] {
+  background-color: rgb(49, 186, 163);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 8px 0;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+}
+
+input[type="submit"]:hover,
+input[type="reset"]:hover {
+  background-color: rgb(49, 186, 163);
+}
+
+input[type="reset"] {
+  background-color: #ff1100;
+  margin-top: 5px;
+}
+
+input[type="reset"]:hover {
+  background-color: #cc0000;
+}
+
+/* ====== Caja principal ====== */
+.caja1 {
+  background-color: rgb(213, 255, 252);
+  padding: 50px 60px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  width: 800px;
+  text-align: center;
+  font-size: 18px;
+}
+
+/* ====== Centrado de contenedor ====== */
+.contenedor-centro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

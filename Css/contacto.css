@@ -1,0 +1,108 @@
+/* ====== Títulos ====== */
+h3 {
+  font-size: 32px;
+  font-family: 'American Typewriter', sans-serif;
+  color: #000000; /* Azul oscuro elegante */
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* ====== Párrafos ====== */
+p {
+  font-size: 14px;
+  font-family: 'American Typewriter', sans-serif;
+  line-height: 1.6;
+  margin-bottom: 15px;
+  color: #111; /* negro suave */
+}
+
+/* ====== Tablas ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 5%;
+}
+
+td {
+  padding: 10px;
+  vertical-align: top;
+}
+
+/* ====== Formularios ====== */
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #000000; /* Azul fuerte */
+}
+
+input,
+select {
+  width: 90%;
+  padding: 10px 12px;
+  border: 1px solid #ff0000; /* Azul en bordes */
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+/* Efecto al enfocar */
+input:focus,
+select:focus {
+  border-color: #ff1100; /* Rojo vibrante */
+  box-shadow: 0 0 6px rgba(255, 17, 0, 0.5);
+  outline: none;
+}
+
+/* ====== Botones ====== */
+input[type="submit"],
+input[type="reset"],
+#boton {
+  background-color: #0d47a1; /* Azul oscuro */
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 10px 0;
+  font-weight: bold;
+  font-size: 15px;
+  width: 90%;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  transition: background-color 0.3s ease;
+}
+
+/* Hover en botones principales */
+input[type="submit"]:hover,
+#boton:hover {
+  background-color: #000000; /* Azul más oscuro */
+}
+
+/* Botón reset específico (rojo) */
+input[type="reset"] {
+  background-color: #ff1100;
+}
+
+input[type="reset"]:hover {
+  background-color: #cc0d00;
+}
+
+/* ====== Caja del formulario ====== */
+.caja1 {
+  background-color: #f4f9ff; /* Fondo azul claro */
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  width: 420px;
+  text-align: center;
+  border-top: 3px solid #ff0000; 
+  border-right: 3px solid #ff0000;/* Línea decorativa roja*/
+}
+
+/* Contenedor centrado */
+.contenedor-centro {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

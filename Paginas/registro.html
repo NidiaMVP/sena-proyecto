@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Formulario Registro</title>
+  <link rel="stylesheet" type="text/css" href="../Css/maqueta.css"/>
+  <link rel="stylesheet" type="text/css" href="../Css/registro.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body><div id="contenedor">
+        
+        <div id="encabezado"><div id="menu">
+            <br>
+            <br>
+            <br>
+            <br>
+            <br>
+                <div class="topbar">
+            <img src="../Imagenes/logo.png" width="90" height="90" alt="Logotipo">
+            <div class="hamburguesa" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+</div></div>
+            <ul id="button">
+                <li><a href="../index.php">Inicio</a></li>
+                <li><a href="./Productos.php">Productos</a></li>
+                <li><a href="./ProductosN.php">Niños</a></li>
+                <li><a href="./ProductosA.php">Adultos</a></li>
+                <div style="text-align: center;">
+                <a href="./Vcarrito.php" style=text-decoration:none;><img src="../Imagenes/carrito.png" width="45" height="45"></a>
+                <a href="./INICIO DE SESION.html" style=text-decoration:none;><img src="../Imagenes/Usuario.png" width="45" height="45"></a>
+                </div>
+            </ul>
+        </div>
+        </div>
+                <div id="contenido">
+  <div class="contenedor-centro">
+    <div class="caja1">
+      <h1>Formulario de registro</h1>
+      <form id="tabla" method="POST" action="../Php/Guardar.php">
+        
+        <input type="text" id="nombre" name="nombre" placeholder="Nombre real" required>
+        
+        <input type="text" id="apellido" name="apellido" placeholder="Apellido real" required>
+        
+        <input type="text" id="documento" name="documento" placeholder="Número de documento real" required>
+        
+        <input type="email" id="correo" name="correo" placeholder="Correo electrónico real" required>
+        
+<input type="text" id="telefono" name="telefono" 
+       placeholder="Teléfono Celular real (10 dígitos)" 
+       pattern="[0-9]{10}" maxlength="10" required>
+        
+        <input type="password" id="contrasenia" name="contrasenia" 
+               placeholder="mín. 5 caracteres con mayúscula, minúscula y número" 
+               pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{5,}$" required>
+        
+        <input type="password" id="confirmar" name="confirmar" 
+               placeholder="Repite tu contraseña" required>
+
+        <!-- Checkbox obligatorio -->
+        <div style="margin-top:15px;">
+          <input type="checkbox" id="politica" name="politica" required>
+          <label for="politica">Acepto la Política de Privacidad</label>
+          <a href="politicas de privacidad.php">¿Cuáles son nuestros términos y condiciones?</a>
+        </div>
+        <br><br>
+        <input type="submit" value="Guardar datos">
+        <input type="reset" value="Borrar datos">
+      </form>
+
+      <form action="../index.php">
+        <input type="submit" value="Regresar">
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<div id="pie">
+    <div class="contenedor-pie">
+
+        <!-- Columna 1 - Sobre nosotros -->
+        <div class="columna">
+            <h3>Sobre Diamond Cap</h3>
+            <a href="./nuestra empresa.php">Quiénes somos</a>
+            <a href="..\Documentos\Politicas de privacidad.pdf" target="_blank">
+            Politicas de privacidad
+            </a>
+            <a href="./contacto.php">Contáctanos</a>
+            <p>
+                📧 capdiamond6@gmail.com <br>
+                📍 Cra 1 #43B-98 Sur, San Cristóbal <br><br>
+                Creado por: Luis Diaz · Nidia Vargas · Tania Jimenez · Juan Moreno · Jhon Espinel
+            </p>
+        </div>
+
+        <!-- Columna 2 - Síguenos -->
+        <div class="columna">
+            <h3>Síguenos</h3>
+            <div class="redes-sociales">
+                <a href="https://www.facebook.com/share/1JL4ZQ2f9d/?mibextid=wwXIfr" target="_blank">
+                    <i class="fab fa-facebook-f"></i> Facebook
+                </a>
+                <a href="https://www.instagram.com/diamond_capoficial?igsh=MWU4ZWM3YzFjOGU3Mw%3D%3D&utm_source=qr" target="_blank">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=capdiamond6@gmail.com" target="_blank">
+                    <i class="fas fa-envelope"></i> Correo
+                </a>
+                <a href="https://www.tiktok.com/@diamond_capoficial?_t=ZS-8w8uzMhwgOl&_r=1" target="_blank">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+                <a href="https://x.com/dcapoficial?s=21" target="_blank">
+                    <i class="fab fa-twitter"></i> X (Twitter)
+                </a>
+            </div>
+        </div>
+
+        <!-- Columna 3 - Preguntas frecuentes -->
+        <div class="columna">
+            <h3>Preguntas frecuentes</h3>
+            <a href="./garantia.php">Garantías</a>
+            <a href="./promo.php">Promociones</a>
+            <a href="./cuidado.php">Cuidado de tu gorra</a>
+            <h3>Aprender a usar todas las funciones</h3>
+            <a href="../Documentos/Manual de usuario.pdf" target="_blank">
+            Manual del Usuario
+            </a>
+
+        </div>
+
+    </div>
+</div>
+<script src="../js/menu.js"></script>
+<script src="../Js/hambusqueda.js"></script>
+
+</body>
+</html>

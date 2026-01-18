@@ -1,0 +1,139 @@
+/* ================== CONTENEDOR PRINCIPAL ================== */
+#contenido {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 80vh;
+    padding: 2%;
+    text-align: center;
+}
+
+/* ================== TITULOS ================== */
+h1 {
+    font-size: 36px;
+    font-family: 'American Typewriter', sans-serif;
+    color: red;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+}
+#contenido h3 {
+    font-size: 36px;
+    letter-spacing: 2px;
+    background-color: rgba(247, 247, 247, 0.9);
+    padding: 30px;
+    color: #333;
+    text-align: center;
+    text-transform: uppercase;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+/* ================== TEXTOS ================== */
+p {
+    font-size: 18px;
+    font-family: 'American Typewriter', sans-serif;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    color: #fff; /* unificado con el último que definiste */
+}
+
+/* ================== TABLAS ================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    padding: 5%;
+}
+
+td {
+    padding: 10px;
+    vertical-align: top; 
+}
+
+/* ================== CAJAS Y FORMULARIOS ================== */
+.caja1 {
+    background-color: rgb(213, 255, 252);
+    padding: 50px 60px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    width: 800px;
+    text-align: center;
+    font-size: 18px;
+}
+
+.formtlo {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.ub1 {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 8px;
+    text-align: left;
+    width: 100%;
+}
+
+/* ================== INPUTS ================== */
+input[type="text"], 
+input[type="password"], 
+select {
+    width: 100%;
+    padding: 14px;
+    font-size: 20px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    margin: 8px 0;
+    color: #333;
+    background-color: #f9f9f9;
+}
+
+/* ================== BOTONES ================== */
+input[type="submit"], 
+input[type="reset"] {
+    width: auto;
+    border: none;
+    margin: 5px;
+    cursor: pointer;     
+    padding: 12px 20px;
+    font-size: 20px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+input[type="submit"] {
+    background-color: rgb(49, 186, 163);
+    color: white;
+}
+
+input[type="submit"]:hover {
+    background-color: rgb(0, 255, 179);
+    color: #000;
+}
+
+input[type="reset"] {
+    background-color: #ff1100;
+    color: white;
+}
+
+input[type="reset"]:hover {
+    background-color: #600200;
+}
+
+/* ================== CHECKBOX ================== */
+.checkbox-label {
+    font-size: 14px;
+    color: #555;
+    margin-top: 10px;
+    text-align: left;
+    width: 100%;
+    display: block;
+}
+
+/* ================== BOTONES EN LINEA ================== */
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}

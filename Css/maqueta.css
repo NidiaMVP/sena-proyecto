@@ -1,0 +1,266 @@
+/* ======== ESTILOS GENERALES ======== */
+body {
+    font-size: larger;
+    font-family: 'Bebas Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    
+}
+
+/* TITULOS */
+h1 {
+    font-size: 50px;
+    font-family: 'Bebas Neue', sans-serif;
+    color: #000;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 3px rgba(31, 2, 2, 0.54);
+    text-align: center;
+    
+}
+
+/* CONTENEDOR PRINCIPAL */
+#contenedor {
+    background-color: rgb(202, 255, 238);
+    width: 100%;
+    min-height: 100vh;
+    margin: 0 auto;
+    
+}
+
+/* ======== MENÚ SUPERIOR ======== */
+#menu {
+    background-color: #000;
+    width: 100%;
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    position: fixed; /* ahora se queda fijo arriba */
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    transition: top 0.4s ease; /* animación suave */
+}
+
+
+#menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex; 
+    gap: 15px;
+}
+
+#menu li {
+    padding-top: 3%;
+    display: inline-block;
+}
+
+#menu li a {
+    background-color: red;
+    color: #000;
+    font-size: x-large;
+    padding: 15px 25px;
+    font-family: 'Copperplate Gothic', sans-serif;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#menu li a:hover {
+    background-color: rgb(49, 186, 163);
+    transform: scale(1.05);
+}
+
+#menu img {
+    width: 100px;
+    height: 100px;
+}
+
+/* ======== CONTENIDO ======== */
+#contenido {
+    background-color: rgb(213, 255, 252);
+    width: 100%;
+    min-height: 70vh;
+    margin-top: 0;
+    padding: 2%;
+    box-sizing: border-box;
+}
+
+/* ======== PIE DE PÁGINA ======== */
+#pie {
+    background: #000000;
+    color: white;
+    padding: 40px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.contenedor-pie {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.columna {
+    flex: 1;
+    min-width: 250px;
+    margin: 10px;
+    padding: 0 20px; /* Espacio interno para que la línea no quede pegada */
+}
+
+/* Línea divisoria entre columnas */
+.columna:not(:last-child) {
+    border-right: 2px solid rgba(255, 0, 0, 0.2);
+}
+
+/* Títulos */
+.columna h3 {
+    margin-bottom: 15px;
+    font-size: 18px;
+    color: rgb(49, 186, 163);
+}
+
+/* Links */
+.columna a {
+    color: #bbb;
+    text-decoration: none;
+    display: block;
+    margin: 8px 0;
+    transition: color 0.3s ease;
+}
+
+/* Texto */
+.columna p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.5;
+}
+
+/* Redes sociales */
+.redes-sociales {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 18px;
+}
+
+.redes-sociales a i {
+    margin-right: 8px;
+}
+#pie a:hover {
+    color: red;
+}
+
+/* ======== MENÚ RESPONSIVE ======== */
+.hamburguesa {
+    display: none;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    margin-left: auto;
+    padding: 10px;
+}
+
+/* ======== RESPONSIVE DESIGN ======== */
+@media (max-width: 1000px) {
+    #menu {
+        flex-direction: column;
+        align-items: stretch; /* menú ocupa todo el ancho */
+    }
+
+    /* fila con logo + hamburguesa */
+    #menu .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+    }
+
+    #menu img {
+        height: 150px; /* tamaño más razonable para móvil */
+        width: 150px;
+    }
+
+    .hamburguesa {
+        display: block;
+        font-size: 100px; /* ajustado para que quede al lado del logo */
+        color: white;
+        cursor: pointer;
+        padding-right: 10px;
+    }
+
+    #menu ul {
+        flex-direction: column;
+        width: 100%;
+        display: none;
+        margin-top: 10px;
+    }
+
+    #menu ul.active {
+        display: flex;
+    }
+
+    #menu li {
+        width: 100%;
+        margin: 0;
+    }
+
+    #menu li a {
+        width: 100%;
+        display: block;
+        padding: 12px;
+        background-color: #222;
+        color: white;
+    }
+
+    #pie table, 
+    #pie tr, 
+    #pie td {
+        display: block;
+        width: 100%;
+        align-items: center;
+        text-align: center;
+    }
+
+    #pie td {
+        margin-bottom: 10px;
+        border: none;
+        align-items: center;
+        text-align: center;
+    }
+    /* Textos responsivos */
+    h1 {
+        font-size: 7vw;
+    }
+
+    h3 {
+        font-size: 5.5vw;
+    }
+
+    p, li, a, label, input, textarea, button {
+        font-size: 4.2vw;
+    }
+
+    #menu img:first-child {
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    /* Ajustes extra para móviles pequeños */
+    #menu li a {
+        padding: 10px;
+        font-size: 4.5vw;
+    }
+
+    h1 {
+        font-size: 8vw;
+    }
+}
+

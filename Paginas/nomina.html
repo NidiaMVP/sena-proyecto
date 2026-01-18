@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidador de Nómina</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #c9e4ff, #ffffff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 580px;
+      margin: 30px;
+      border: solid #0077cc;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #000000;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #333333;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #000000;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 14px;
+      background: #0077cc;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    button.red {
+      background: #cc0000;
+      margin-top: 10px;
+    }
+
+    button.red:hover {
+      background: #a30000;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #111111;
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 15px;
+      border: 1px solid #ddd;
+    }
+
+    #resultado h3 {
+      margin-top: 0;
+      color: #0077cc;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Liquidador de Nómina</h2>
+
+    <label>Salario mensual (COP)</label>
+    <input type="number" id="salario" placeholder="Ej: 1200000">
+
+    <label>Días laborados</label>
+    <input type="number" id="dias" placeholder="Ej: 30">
+
+    <label>Horas extras diurnas</label>
+    <input type="number" id="hed" value="0" min="0">
+
+    <label>Horas extras nocturnas</label>
+    <input type="number" id="hen" value="0" min="0">
+
+    <label>Horas extras diurnas Festivas</label>
+    <input type="number" id="hedf" value="0" min="0">
+
+    <label>Horas extras nocturnas Festivas</label>
+    <input type="number" id="henf" value="0" min="0">
+
+    <button onclick="liquidar()">Calcular liquidación</button>
+    <div id="resultado"></div>
+    <button class="red" onclick="window.location.href='Acciones_jefe.html'">Volver al Índice</button>
+  </div>
+
+  <script>
+    const SMLV = 1423500;  // Salario mínimo vigente 2025
+    const SUB_TRANSPORTE = 200000;  // Subsidio de transporte 2025
+
+    function liquidar() {
+      const salario = parseFloat(document.getElementById('salario').value) || 0;
+      const dias = parseFloat(document.getElementById('dias').value) || 0;
+      const hed = parseFloat(document.getElementById('hed').value) || 0;
+      const hen = parseFloat(document.getElementById('hen').value) || 0;
+      const hedf = parseFloat(document.getElementById('hedf').value) || 0;
+      const henf = parseFloat(document.getElementById('henf').value) || 0;
+
+      if (salario <= 0 || dias <= 0) {
+        document.getElementById('resultado').textContent = "Ingrese salario y días válidos.";
+        return;
+      }
+
+      const valorDia = salario / 30;
+      const salarioBasico = valorDia * dias;
+
+      // Subsidio de transporte
+      const subsidio = (salario <= 2 * SMLV) ? SUB_TRANSPORTE * (dias / 30) : 0;
+
+      // Horas extras
+      const valorHora = salario / 240;
+      const pagoHED = hed * valorHora * 1.25;
+      const pagoHEN = hen * valorHora * 1.75;
+      const pagoHEDF = hedf * valorHora * 2;
+      const pagoHENF = henf * valorHora * 2.5;
+
+      // Devengado total
+      const devengado = salarioBasico + subsidio + pagoHED + pagoHEN + pagoHEDF + pagoHENF;
+
+      // Aportes obligatorios
+      const eps = (devengado - subsidio) * 0.04;
+      const pension = (devengado - subsidio) * 0.04;
+      const fondoSolid = (salario >= 4 * SMLV) ? devengado * 0.01 : 0;
+
+      const totalDeducciones = eps + pension + fondoSolid;
+      const netoPagar = devengado - totalDeducciones;
+
+      document.getElementById('resultado').innerHTML = `
+        <h3>Liquidación</h3>
+        <p>Salario básico: $${salarioBasico.toLocaleString('es-CO')}</p>
+        <p>Subsidio de transporte: $${subsidio.toLocaleString('es-CO')}</p>
+        <p>Horas extras diurnas: $${pagoHED.toLocaleString('es-CO')}</p>
+        <p>Horas extras nocturnas: $${pagoHEN.toLocaleString('es-CO')}</p>
+        <p>Horas extras diurnas Festivas: $${pagoHEDF.toLocaleString('es-CO')}</p>
+        <p>Horas extras nocturnas Festivas: $${pagoHENF.toLocaleString('es-CO')}</p>
+        <p><b>Devengado: $${devengado.toLocaleString('es-CO')}</b></p>
+        <p>EPS (4%): $${eps.toLocaleString('es-CO')}</p>
+        <p>Pensión (4%): $${pension.toLocaleString('es-CO')}</p>
+        <p>Fondo Solid (1%): $${fondoSolid.toLocaleString('es-CO')}</p>
+        <p style="color:#cc0000; font-weight:bold;">Neto a pagar: $${netoPagar.toLocaleString('es-CO')}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

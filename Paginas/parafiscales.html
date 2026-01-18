@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquidación de Parafiscales</title>
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #c9e4ff, #ffffff);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      width: 100%;
+      max-width: 600px;
+      margin: 30px;
+      border: solid #0077cc;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      color: #000000;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      color: #333333;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #000000;
+      border-radius: 6px;
+      font-size: 1rem;
+      margin-bottom: 8px;
+    }
+
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 14px;
+      background: #0077cc;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+    button.red {
+      background: #cc0000;
+      margin-top: 10px;
+    }
+
+    button.red:hover {
+      background: #a30000;
+    }
+
+    #resultado {
+      margin-top: 20px;
+      font-size: 1rem;
+      color: #111111;
+      background: #f9f9f9;
+      border-radius: 6px;
+      padding: 15px;
+      border: 1px solid #ddd;
+    }
+
+    #resultado h3 {
+      margin-top: 0;
+      color: #0077cc;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #cc0000;
+      color: white;
+    }
+
+    td {
+      background-color: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Liquidación de Parafiscales</h2>
+
+    <label>Nombre del responsable</label>
+    <input type="text" id="nombre" placeholder="Ej: Juan Perez" required>
+
+    <label>Cédula</label>
+    <input type="text" id="cedula" placeholder="Ej: 1234567890" required>
+
+    <label for="totalNomina">Total Nómina (COP)</label>
+    <input type="number" id="totalNomina" placeholder="Ej: 27304036" required>
+
+    <button onclick="calcularParafiscales()">Calcular Parafiscales</button>
+
+    <div id="resultado"></div>
+
+    <button id="btnImprimir" style="display:none;" onclick="imprimirPDF()">Imprimir Parafiscales</button>
+
+    <button class="red" onclick="window.location.href='Acciones_jefe.html'">Volver al Índice</button>
+  </div>
+
+  <script>
+    let idGuardado = null;
+
+    function calcularParafiscales() {
+      const nombre = document.getElementById('nombre').value.trim();
+      const cedula = document.getElementById('cedula').value.trim();
+      const totalNomina = parseFloat(document.getElementById('totalNomina').value);
+
+      if (!nombre || !cedula || isNaN(totalNomina) || totalNomina <= 0) {
+        alert("Por favor completa todos los campos correctamente.");
+        return;
+      }
+
+      const sena = totalNomina * 0.02; 
+      const icbf = totalNomina * 0.03; 
+      const caja = totalNomina * 0.04; 
+      const totalParafiscales = sena + icbf + caja;
+
+      document.getElementById('resultado').innerHTML = `
+        <h3 style="color:#004085;">Detalle de Parafiscales</h3>
+        <table>
+          <tr><th>Concepto</th><th>Valor</th></tr>
+          <tr><td>Total Nómina</td><td>$${totalNomina.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>SENA (2%)</td><td>$${sena.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>ICBF (3%)</td><td>$${icbf.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td>Caja Compensación Familiar (4%)</td><td>$${caja.toLocaleString('es-CO', {minimumFractionDigits:2})}</td></tr>
+          <tr><td><b>Total Parafiscales</b></td><td><b>$${totalParafiscales.toLocaleString('es-CO', {minimumFractionDigits:2})}</b></td></tr>
+        </table>
+      `;
+
+      guardarParafiscales(nombre, cedula, totalNomina, sena, icbf, caja, totalParafiscales);
+    }
+
+    function guardarParafiscales(nombre, cedula, totalNomina, sena, icbf, caja, totalParafiscales) {
+      const datos = new FormData();
+      datos.append('nombre_responsable', nombre);
+      datos.append('cedula_responsable', cedula);
+      datos.append('total_nomina', totalNomina);
+      datos.append('sena', sena);
+      datos.append('icbf', icbf);
+      datos.append('caja', caja);
+      datos.append('total_parafiscales', totalParafiscales);
+
+      fetch("../Php/guardar_parafiscales.php", {
+        method: "POST",
+        body: datos
+      })
+      .then(res => res.text())
+      .then(resp => {
+        console.log("Respuesta:", resp);
+        if (resp.startsWith("OK_")) {
+          idGuardado = resp.replace("OK_", "");
+          document.getElementById('btnImprimir').style.display = 'block';
+        } else {
+          alert("Error al guardar los datos: " + resp);
+        }
+      })
+      .catch(err => console.error("Error al guardar:", err));
+    }
+
+    function imprimirPDF() {
+      if (idGuardado) {
+        window.open(`../Php/imprimir_parafiscales.php?id_parafiscal=${idGuardado}`, "_blank");
+      } else {
+        alert("No se ha guardado la liquidación.");
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+/* ====== Contenedor principal ====== */
+#contenedor {
+  align-items: center;
+  text-align: center;
+}
+
+/* ====== Títulos ====== */
+h1,
+h2 {
+  font-size: 36px;
+  font-family: 'American Typewriter', sans-serif;
+  margin-bottom: 20px;
+  text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+h1 {
+  color: rgb(255, 0, 0);
+}
+
+h2 {
+  color: rgb(49, 186, 163);
+}
+
+/* ====== Tablas ====== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  padding: 5%;
+}
+
+#contenido table img {
+  width: 150px;
+  height: 150px;
+}
+
+td {
+  padding: 10px;
+  vertical-align: top;
+}
+
+th {
+  background-color: rgb(49, 186, 163);
+  color: #fff;
+}
+
+/* ====== Modal ====== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  overflow: auto;
+}
+
+.modal-contenido {
+  background: #fff;
+  margin: 5% auto;
+  padding: 20px;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  position: relative;
+  animation: aparecer 0.3s ease-in-out;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-contenido img {
+  width: 400px;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.modal-contenido h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+  color: #000;
+}
+
+.modal-contenido p {
+  font-size: 16px;
+  margin: 8px 0;
+  color: #333;
+}
+
+.modal-contenido input[type="number"] {
+  width: 100px;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #aaa;
+  margin-right: 10px;
+}
+
+.modal-contenido input[type="submit"] {
+  padding: 10px 20px;
+  border: none;
+  background-color: rgb(49, 186, 163);
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.modal-contenido input[type="submit"]:hover {
+  background-color: rgb(255, 0, 0);
+}
+
+/* ====== Botones de formularios ====== */
+input[type="reset"],
+input[type="submit"] {
+  width: 48%;
+  padding: 12px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  margin: 10px 1%;
+  cursor: pointer;
+  background-color: rgb(49, 186, 163);
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+input[type="reset"]:hover,
+input[type="submit"]:hover {
+  background-color: #ff0400;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 800px) {
+  /* Ocultar encabezados SOLO en la tabla del carrito */
+  .tabla-carrito thead,
+  .tabla-carrito tr th {
+    display: none;
+  }
+
+  /* Convertir filas en bloques SOLO en la tabla del carrito */
+  .tabla-carrito,
+  .tabla-carrito tbody,
+  .tabla-carrito tr,
+  .tabla-carrito td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-carrito tr {
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+    background: #f9f9f9;
+  }
+
+  .tabla-carrito img {
+    display: block;
+    margin: 0 auto 10px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .tabla-carrito td {
+    text-align: center;
+    padding: 8px;
+    border: none;
+  }
+}
+
+/* ====== Animación ====== */
+@keyframes aparecer {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

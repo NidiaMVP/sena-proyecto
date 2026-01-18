@@ -1,0 +1,254 @@
+/* ================== TITULO ================== */
+h1 {
+    text-align: center;
+    font-size: 36px;
+    font-family: 'American Typewriter', sans-serif;
+    color: red;
+    margin: 20px 0;
+    text-shadow: 3px 3px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* ================== TABLA ================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px auto;
+}
+
+td {
+    padding: 10px;
+    vertical-align: top;
+    text-align: center;
+}
+
+table img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+}
+
+/* ================== FORMULARIO ================== */
+#formulario {
+    width: 80%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #222; /* gris oscuro */
+    border: 3px double rgb(49, 186, 163);
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    color: white;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: calc(100% - 22px);
+    height: 30px;
+    padding: 5px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+/* ================== BOTONES ================== */
+button,
+.carrito-btn,
+.cantidad-input input[type="submit"],
+.modal-contenido input[type="submit"] {
+    background-color: rgb(49, 186, 163);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s ease;
+}
+
+button {
+    width: 100%;
+    height: 40px;
+    font-size: 16px;
+}
+
+button:hover,
+.carrito-btn:hover,
+.cantidad-input input[type="submit"]:hover,
+.modal-contenido input[type="submit"]:hover {
+    background-color: red;
+    color: #fff;
+}
+
+/* Botones especiales */
+#popo button {
+    width: 150px;
+    height: 40px;
+}
+
+#gec button {
+    width: 600px;
+    height: 40px;
+    font-size: xx-large;
+}
+
+/* ================== CONTENIDO ================== */
+#contenido img {
+    width: 100%;
+    max-width: 200px;
+    transition: transform 0.2s ease;
+}
+#contenido img:hover {
+    transform: scale(1.2);
+}
+
+#lolo img:hover {
+    border-radius: 70px;
+    border: 3px groove #000;
+}
+
+/* ================== PRODUCTOS ================== */
+#productos-contenedor {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    justify-items: center;
+    padding: 20px;
+}
+
+.producto {
+    width: 100%;
+    max-width: 300px;
+    background-color: #f8f8f8;
+    border: 2px solid #ccc;
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s ease;
+}
+.producto:hover {
+    transform: scale(1.05);
+}
+
+.producto img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.producto-info {
+    margin-top: 10px;
+    font-size: 16px;
+    color: #333;
+}
+
+.carrito-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+.cantidad-input {
+    margin-top: 10px;
+}
+.cantidad-input input[type="number"] {
+    width: 100px;
+    padding: 5px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+/* ================== MODAL ================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    overflow: auto;
+}
+
+.modal-contenido {
+    background: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    text-align: center;
+    position: relative;
+    animation: aparecer 0.3s ease-in-out;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.modal-contenido img {
+    width: 400px;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.modal-contenido h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #000;
+}
+
+.modal-contenido p {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #333;
+}
+
+.modal-contenido input[type="number"] {
+    width: 100px;
+    padding: 8px;
+    margin-right: 10px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+}
+
+/* Botón cerrar */
+.cerrar {
+    position: absolute;
+    top: 10px; right: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #333;
+}
+.cerrar:hover { color: red; }
+
+@keyframes aparecer {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* ================== BOTON FLOTANTE ================== */
+#btnArriba {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    width: 80px; height: 80px;
+    display: none;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 50px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: background 0.3s;
+}
+
+#btnArriba:hover {
+    background: red;
+}
